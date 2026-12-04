@@ -1,95 +1,92 @@
 /** @jsxImportSource @emotion/react */
 import { css } from "@emotion/react";
 
-// ไอคอนของแต่ละแบบ (ถ้า Export SVG จาก Figma มาแล้ว สามารถ import ไฟล์มาแทนได้)
-function SuccessIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="10" fill="currentColor" />
-      <path d="M7 12.5l3 3 7-7" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+// ไอคอนแบบเส้น (outline) ของแต่ละแบบ
+const iconProps = {
+  width: 20,
+  height: 20,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+};
 
-function InfoIcon() {
+function ErrorIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="10" fill="currentColor" />
-      <path d="M12 11v6" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="12" cy="7.5" r="1.25" fill="#fff" />
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M8 16s1.5-2 4-2 4 2 4 2" />
+      <line x1="9" y1="9" x2="9.01" y2="9" />
+      <line x1="15" y1="9" x2="15.01" y2="9" />
     </svg>
   );
 }
 
 function WarningIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <path d="M12 2.5L22.5 21H1.5L12 2.5z" fill="currentColor" />
-      <path d="M12 9v5" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="12" cy="17.5" r="1.25" fill="#fff" />
+    <svg {...iconProps}>
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
     </svg>
   );
 }
 
-function ErrorIcon() {
+function InfoIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="10" fill="currentColor" />
-      <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
     </svg>
   );
 }
 
-// ข้อมูลของแต่ละแบบ: สี + ไอคอน + หัวข้อเริ่มต้น
+function SuccessIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M8 12.5l2.5 2.5L16 9.5" />
+    </svg>
+  );
+}
+
+// สีพื้นหลัง + ไอคอนของแต่ละแบบ
 const variants = {
-  success: { color: "#1e7b3c", bg: "#e6f6ec", Icon: SuccessIcon, title: "Success" },
-  info: { color: "#2f5fac", bg: "#e7eefa", Icon: InfoIcon, title: "Info" },
-  warning: { color: "#b26a00", bg: "#fff4e0", Icon: WarningIcon, title: "Warning" },
-  error: { color: "#c0262d", bg: "#fdeaea", Icon: ErrorIcon, title: "Error" },
+  error: { bg: "#f8c4c2", Icon: ErrorIcon },
+  warning: { bg: "#f8d0b8", Icon: WarningIcon },
+  info: { bg: "#f5e6c0", Icon: InfoIcon },
+  success: { bg: "#c6f2c6", Icon: SuccessIcon },
 };
 
-function Alert({ variant = "info", title, children }) {
-  const { color, bg, Icon, title: defaultTitle } = variants[variant];
+function Alert({ variant = "info", children }) {
+  const { bg, Icon } = variants[variant];
 
   return (
     <div
       role="alert"
       css={css`
         display: flex;
-        align-items: flex-start;
-        gap: 12px;
+        align-items: center;
+        gap: 16px;
         width: 100%;
-        max-width: 480px;
+        max-width: 600px;
         margin: 12px auto;
-        padding: 16px;
-        border-radius: 8px;
-        border-left: 6px solid ${color};
+        padding: 20px 16px;
+        border-radius: 6px;
         background-color: ${bg};
-        color: ${color};
+        color: #333333;
+        font-size: 16px;
+        font-weight: 700;
         text-align: left;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
         box-sizing: border-box;
       `}
     >
       <Icon />
-      <div>
-        <h4
-          css={css`
-            margin: 0 0 4px;
-            font-size: 16px;
-          `}
-        >
-          {title ?? defaultTitle}
-        </h4>
-        <p
-          css={css`
-            margin: 0;
-            color: #333333;
-            font-size: 14px;
-          `}
-        >
-          {children}
-        </p>
-      </div>
+      <span>{children}</span>
     </div>
   );
 }

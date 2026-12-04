@@ -13,10 +13,10 @@ function App() {
       <hr />
       <div className="alert-components-section">
         {/* Render ตัว Alert 4 แบบ */}
-        <Alert variant="success">บันทึกข้อมูลเรียบร้อยแล้ว</Alert>
-        <Alert variant="info">มีข้อมูลใหม่ให้คุณตรวจสอบ</Alert>
-        <Alert variant="warning">โปรดตรวจสอบข้อมูลก่อนดำเนินการต่อ</Alert>
-        <Alert variant="error">เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง</Alert>
+        <Alert variant="error">This is error alert box</Alert>
+        <Alert variant="warning">This is a warning alert box</Alert>
+        <Alert variant="info">This is an info alert box</Alert>
+        <Alert variant="success">This is a success alert box</Alert>
       </div>
     </div>
   );
